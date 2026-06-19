@@ -1,4 +1,4 @@
-import { Modal, Form, Input, Button, Select, message } from "antd";
+import { Modal, Form, Input, Button, Select, message, Row, Col } from "antd";
 import { addVolunteer } from "../services/dashboardApi";
 
 const { Option } = Select;
@@ -38,101 +38,117 @@ export default function AddVolunteer({ open, onClose, onSuccess }) {
       destroyOnClose
     >
       <Form form={form} layout="vertical" onFinish={handleSubmit}>
-        
-        {/* NAME */}
-        <Form.Item
-          name="name"
-          label="Name"
-          rules={[
-            { required: true, message: "Name is required" },
-            {
-              pattern: /^[A-Za-z\s]+$/,
-              message: "Name should contain only letters",
-            },
-          ]}
-        >
-          <Input placeholder="Enter name" />
-        </Form.Item>
+       <Row gutter={16}>
+  {/* NAME */}
+  <Col xs={24} md={12}>
+    <Form.Item
+      name="name"
+      label="Name"
+      rules={[
+        { required: true, message: "Name is required" },
+        {
+          pattern: /^[A-Za-z\s]+$/,
+          message: "Name should contain only letters",
+        },
+      ]}
+    >
+      <Input placeholder="Enter name" />
+    </Form.Item>
+  </Col>
 
-        {/* EMAIL */}
-        <Form.Item
-          name="email"
-          label="Email"
-          rules={[
-            { required: true, message: "Email is required" },
-            {
-              type: "email",
-              pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-              message: "Enter valid email address",
-            },
-          ]}
-        >
-          <Input placeholder="Enter email" />
-        </Form.Item>
+  {/* EMAIL */}
+  <Col xs={24} md={12}>
+    <Form.Item
+      name="email"
+      label="Email"
+      rules={[
+        { required: true, message: "Email is required" },
+        {
+          type: "email",
+          message: "Enter valid email address",
+        },
+      ]}
+    >
+      <Input placeholder="Enter email" />
+    </Form.Item>
+  </Col>
 
-        {/* PHONE */}
-        <Form.Item
-          name="phone"
-          label="Phone"
-          rules={[
-            { required: true, message: "Phone is required" },
-            {
-              pattern: /^[0-9]{10}$/,
-              message: "Phone must be 10 digits number",
-            },
-          ]}
-        >
-          <Input placeholder="Enter phone number" />
-        </Form.Item>
+  {/* PHONE */}
+  <Col xs={24} md={12}>
+    <Form.Item
+      name="phone"
+      label="Phone"
+      rules={[
+        { required: true, message: "Phone is required" },
+        {
+          pattern: /^[0-9]{10}$/,
+          message: "Phone must be 10 digits",
+        },
+      ]}
+    >
+      <Input placeholder="Enter phone number" />
+    </Form.Item>
+  </Col>
 
-        {/* GENDER */}
-        <Form.Item
-          name="gender"
-          label="Gender"
-          rules={[{ required: true, message: "Gender is required" }]}
-        >
-          <Select placeholder="Select gender">
-            <Option value="Male">Male</Option>
-            <Option value="Female">Female</Option>
-            <Option value="Other">Other</Option>
-          </Select>
-        </Form.Item>
+  {/* GENDER */}
+  <Col xs={24} md={12}>
+    <Form.Item
+      name="gender"
+      label="Gender"
+      rules={[{ required: true }]}
+    >
+      <Select placeholder="Select gender">
+        <Option value="Male">Male</Option>
+        <Option value="Female">Female</Option>
+        <Option value="Other">Other</Option>
+      </Select>
+    </Form.Item>
+  </Col>
 
-        {/* LOCATION */}
-        <Form.Item
-          name="location"
-          label="Location"
-          rules={[{ required: true, message: "Location is required" }]}
-        >
-          <Input placeholder="Enter location" />
-        </Form.Item>
+  {/* LOCATION */}
+  <Col xs={24} md={12}>
+    <Form.Item
+      name="location"
+      label="Location"
+      rules={[{ required: true }]}
+    >
+      <Input placeholder="Enter location" />
+    </Form.Item>
+  </Col>
 
-        {/* SKILLS */}
-        <Form.Item
-          name="skills"
-          label="Skills"
-          rules={[{ required: true, message: "Skills are required" }]}
-        >
-          <Input placeholder="Enter skills (e.g. Teaching, Driving)" />
-        </Form.Item>
+  {/* SKILLS */}
+  <Col xs={24} md={12}>
+    <Form.Item
+      name="skills"
+      label="Skills"
+      rules={[{ required: true }]}
+    >
+      <Input placeholder="Enter skills" />
+    </Form.Item>
+  </Col>
 
-        {/* AVAILABILITY */}
-        <Form.Item
-          name="availability"
-          label="Availability"
-          rules={[{ required: true, message: "Availability is required" }]}
-        >
-          <Select placeholder="Select availability">
-            <Option value="weekdays">Weekdays</Option>
-            <Option value="weekends">Weekends</Option>
-            <Option value="evenings">Evenings</Option>
-          </Select>
-        </Form.Item>
+  {/* AVAILABILITY */}
+  <Col xs={24} md={12}>
+    <Form.Item
+      name="availability"
+      label="Availability"
+      rules={[{ required: true }]}
+    >
+      <Select placeholder="Select availability">
+        <Option value="weekdays">Weekdays</Option>
+        <Option value="weekends">Weekends</Option>
+        <Option value="evenings">Evenings</Option>
+      </Select>
+    </Form.Item>
+  </Col>
 
-        {/* SUBMIT */}
-        <Button type="primary" htmlType="submit" block>
-          Add Volunteer
-        </Button>
+  {/* BUTTON */}
+  <Col span={24}>
+    <Button type="primary" htmlType="submit" block>
+      Add Volunteer
+    </Button>
+  </Col>
+</Row>
       </Form>
     </Modal>
   );

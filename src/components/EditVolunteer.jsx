@@ -1,4 +1,4 @@
-import { Modal, Form, Input, Button, Select, message } from "antd";
+import { Modal, Form, Input, Button, Select, message, Row, Col } from "antd";
 import { useEffect } from "react";
 import { updateVolunteer } from "../services/dashboardApi";
 
@@ -50,62 +50,90 @@ export default function EditVolunteer({ open, onClose, data, onSuccess }) {
       destroyOnClose
     >
       <Form form={form} layout="vertical" onFinish={handleUpdate}>
+  <Row gutter={16}>
+    {/* NAME */}
+    <Col xs={24} md={12}>
+      <Form.Item
+        name="name"
+        label="Name"
+        rules={[{ required: true }]}
+      >
+        <Input />
+      </Form.Item>
+    </Col>
 
-        {/* NAME */}
-        <Form.Item name="name" label="Name" rules={[{ required: true }]}>
-          <Input />
-        </Form.Item>
+    {/* EMAIL */}
+    <Col xs={24} md={12}>
+      <Form.Item
+        name="email"
+        label="Email"
+        rules={[{ required: true, type: "email" }]}
+      >
+        <Input />
+      </Form.Item>
+    </Col>
 
-        {/* EMAIL */}
-        <Form.Item name="email" label="Email" rules={[{ required: true, type: "email" }]}>
-          <Input />
-        </Form.Item>
+    {/* PHONE */}
+    <Col xs={24} md={12}>
+      <Form.Item
+        name="phone"
+        label="Phone"
+        rules={[
+          { required: true },
+          {
+            pattern: /^[0-9]{10}$/,
+            message: "Enter 10 digit number",
+          },
+        ]}
+      >
+        <Input />
+      </Form.Item>
+    </Col>
 
-        {/* PHONE */}
-        <Form.Item
-          name="phone"
-          label="Phone"
-          rules={[
-            { required: true },
-            { pattern: /^[0-9]{10}$/, message: "Enter 10 digit number" }
-          ]}
-        >
-          <Input />
-        </Form.Item>
+    {/* GENDER */}
+    <Col xs={24} md={12}>
+      <Form.Item name="gender" label="Gender">
+        <Select>
+          <Option value="male">Male</Option>
+          <Option value="female">Female</Option>
+          <Option value="other">Other</Option>
+        </Select>
+      </Form.Item>
+    </Col>
 
-        {/* GENDER */}
-        <Form.Item name="gender" label="Gender">
-          <Select>
-            <Option value="male">Male</Option>
-            <Option value="female">Female</Option>
-            <Option value="other">Other</Option>
-          </Select>
-        </Form.Item>
+    {/* LOCATION */}
+    <Col xs={24} md={12}>
+      <Form.Item name="location" label="Location">
+        <Input />
+      </Form.Item>
+    </Col>
 
-        {/* LOCATION */}
-        <Form.Item name="location" label="Location">
-          <Input />
-        </Form.Item>
+    {/* SKILLS */}
+    <Col xs={24} md={12}>
+      <Form.Item name="skills" label="Skills">
+        <Input />
+      </Form.Item>
+    </Col>
 
-        {/* SKILLS */}
-        <Form.Item name="skills" label="Skills">
-          <Input />
-        </Form.Item>
+    {/* AVAILABILITY */}
+    <Col xs={24} md={12}>
+      <Form.Item name="availability" label="Availability">
+        <Select>
+          <Option value="weekdays">Weekdays</Option>
+          <Option value="weekends">Weekends</Option>
+          <Option value="evenings">Evenings</Option>
+        </Select>
+      </Form.Item>
+    </Col>
 
-        {/* AVAILABILITY */}
-        <Form.Item name="availability" label="Availability">
-          <Select>
-            <Option value="weekdays">Weekdays</Option>
-            <Option value="weekends">Weekends</Option>
-            <Option value="evenings">Evenings</Option>
-          </Select>
-        </Form.Item>
-
-        <Button type="primary" htmlType="submit" block>
-          Update Volunteer
-        </Button>
-
-      </Form>
+    {/* BUTTON */}
+    <Col span={24}>
+      <Button type="primary" htmlType="submit" block>
+        Update Volunteer
+      </Button>
+    </Col>
+  </Row>
+</Form>
     </Modal>
   );
 }
